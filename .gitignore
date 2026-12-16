@@ -1,0 +1,7 @@
+node_modules/
+lib/
+tsconfig.tsbuildinfo
+jupytergis_navara/labextension/
+jupytergis_navara/_version.py
+*.egg-info/
+__pycache__/
