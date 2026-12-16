@@ -17,3 +17,25 @@ jobs:
       - run: |
           pip install hatch
           hatch build
+      - name: Build JupyterLite
+        working-directory: lite
+        run: |
+          pip install jupyterlite-core jupyter_server jupytergis-lite ../dist/*.whl
+          jupyter lite build --contents content --output-dir dist
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: lite/dist
+
+  deploy:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
