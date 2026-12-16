@@ -5,3 +5,5 @@ jupytergis_navara/labextension/
 jupytergis_navara/_version.py
 *.egg-info/
 __pycache__/
+lite/dist/
+.jupyterlite.doit.db
