@@ -1,0 +1,35 @@
+[build-system]
+build-backend = "hatchling.build"
+requires = ["hatchling>=1.5.0", "jupyterlab>=4.6", "hatch-nodejs-version>=0.3.2"]
+
+[project]
+name = "jupytergis_navara"
+dynamic = ["version", "description", "authors", "urls", "keywords"]
+license = { file = "LICENSE" }
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["jupytergis_core>=0.19.0"]
+
+[tool.hatch.version]
+source = "nodejs"
+
+[tool.hatch.metadata.hooks.nodejs]
+fields = ["description", "authors", "urls", "keywords"]
+
+[tool.hatch.build.targets.sdist]
+artifacts = ["jupytergis_navara/labextension"]
+exclude = ["node_modules"]
+
+[tool.hatch.build.targets.wheel.shared-data]
+"install.json" = "share/jupyter/labextensions/jupytergis-navara/install.json"
+"jupytergis_navara/labextension" = "share/jupyter/labextensions/jupytergis-navara"
+
+[tool.hatch.build.hooks.jupyter-builder]
+build-function = "hatch_jupyter_builder.npm_builder"
+ensured-targets = ["jupytergis_navara/labextension/package.json"]
+skip-if-exists = ["jupytergis_navara/labextension/package.json"]
+dependencies = ["hatch-jupyter-builder>=0.5"]
+
+[tool.hatch.build.hooks.jupyter-builder.build-kwargs]
+build_cmd = "build:prod"
+npm = ["pnpm"]

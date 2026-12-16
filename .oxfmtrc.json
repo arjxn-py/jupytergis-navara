@@ -1,0 +1,5 @@
+{
+  "singleQuote": true,
+  "sortImports": true,
+  "printWidth": 80
+}
