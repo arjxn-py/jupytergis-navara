@@ -3,7 +3,7 @@ build-backend = "hatchling.build"
 requires = ["hatchling>=1.5.0", "jupyterlab>=4.6", "hatch-nodejs-version>=0.3.2"]
 
 [project]
-name = "jupytergis_navara"
+name = "jupytergis-navara"
 dynamic = ["version", "description", "authors", "urls", "keywords"]
 license = { file = "LICENSE" }
 readme = "README.md"

@@ -7,7 +7,7 @@ Not released yet.
 ## Install
 
 ```bash
-pip install jupytergis_navara
+pip install jupytergis-navara
 ```
 
 Then open a `.jGIS` file and pick Navara as the map renderer.
