@@ -1,0 +1,14 @@
+{
+  "title": "JupyterGIS Navara",
+  "description": "Settings for the Navara 3D globe renderer.",
+  "type": "object",
+  "properties": {
+    "defaultGlobe": {
+      "type": "boolean",
+      "title": "Default globe",
+      "description": "Draw Re:Earth terrain and Esri World Imagery under the map's own layers. A terrain layer in the map replaces the default terrain.",
+      "default": true
+    }
+  },
+  "additionalProperties": false
+}
