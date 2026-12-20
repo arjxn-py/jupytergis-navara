@@ -29,6 +29,7 @@ import type {
 } from '@jupytergis/schema';
 import { JSONExt, type ReadonlyJSONValue } from '@lumino/coreutils';
 import ThreeView, {
+  type CameraOrientation,
   type Layer,
   type LayerDescription,
   type Source,
@@ -47,7 +48,6 @@ import type {
   FeatureCollection,
   Geometry,
 } from 'geojson';
-import { ToneMappingMode } from 'postprocessing';
 import proj4 from 'proj4';
 import { Vector3 } from 'three';
 
@@ -159,17 +159,13 @@ export class NavaraAdapter implements IMapAdapter {
     this._view = new ThreeView<DefaultDescriptions>({
       container: this._container,
       disableAutoResize: true,
+      shadow: true,
     });
     const defaultPlugin = new DefaultPlugin();
     this._view.addPlugin(defaultPlugin);
     await this._view.init();
-    // Keep the sky and sun but not the haze, so map colours match the legend.
     const scene = defaultPlugin.addDefaultPhotorealScene();
-    scene.aerialPerspective.delete();
-    scene.toneMapping.update({
-      toneMapping: { mode: ToneMappingMode.NEUTRAL },
-    });
-    this._view.addLight({ ambient: { intensity: 1 } });
+    scene.sun.update({ sun: { castShadow: true } });
     this._view.globe.color = new Color().setStyle('#9fb4c7');
 
     // A 0px size (e.g. while a story layout swaps) leaves render targets of
@@ -851,7 +847,7 @@ export class NavaraAdapter implements IMapAdapter {
     pitch?: number,
     height = 0,
   ) {
-    const current =
+    const current: CameraOrientation =
       bearing === undefined || pitch === undefined
         ? this._view.camera.orientation
         : {};

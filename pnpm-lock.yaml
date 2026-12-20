@@ -198,11 +198,11 @@ importers:
         specifier: ^2.0.0
         version: 2.2.3
       '@navaramap/three':
-        specifier: 0.3.1
-        version: 0.3.1(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0)
+        specifier: 0.3.2-nightly.231.g6250f75
+        version: 0.3.2-nightly.231.g6250f75(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0)
       '@navaramap/three-default-plugin':
-        specifier: 0.3.1
-        version: 0.3.1(@navaramap/three@0.3.1(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0))(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0)
+        specifier: 0.3.2-nightly.231.g6250f75
+        version: 0.3.2-nightly.231.g6250f75(@navaramap/three@0.3.2-nightly.231.g6250f75(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0))(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0)
       postprocessing:
         specifier: ^6.39.6
         version: 6.39.6(three@0.187.0)
@@ -1391,54 +1391,56 @@ packages:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
 
-  '@navaramap/core@0.3.1':
-    resolution: {integrity: sha512-vsS9pWT/uSde7Ohiq3WFTv6Av8iukmxaQT74t26gKyPRfS1wVjk1qapawqyUEtUnRBo0f575rn8zQtsODgZpgw==}
+  '@navaramap/core@0.3.2-nightly.231.g6250f75':
+    resolution: {integrity: sha512-r4T3JoDL8C9F7ggIHbW46pQkLB5vbaFahUt1z+9x1M2XmJVMv+u5K/RIhH2BRG1l91gFWWQ864JBCp3T33MsBQ==}
 
-  '@navaramap/engine-api@0.3.1':
-    resolution: {integrity: sha512-0nmfcUdoNdTYVYfhin72AHLEgkiyP16M+qonTAAP6H6ERXzzZoeB8bOX4jyl2o5XNBKU9/QTRvndNZ1qwETKSw==}
+  '@navaramap/engine-api@0.3.2-nightly.231.g6250f75':
+    resolution: {integrity: sha512-tFkcaSEPGM7BDHdL6twMX7q20UQT+FCQM8YneLOWQo8RwEyt/8iiriaXVjbJytyW4dUkfegOQwhxJSwms+aRMQ==}
 
-  '@navaramap/engine-font-worker@0.3.1':
-    resolution: {integrity: sha512-toG1G5phWB7luuPLZNMBOg7bdFOs37MQGDkNjvtr4mM/wmZZn5Mj12VHImLjFMjnI/R/MRfk2hzolkzT7mQj1A==}
+  '@navaramap/engine-font-worker@0.3.2-nightly.231.g6250f75':
+    resolution: {integrity: sha512-jJGKXiSXz2azUkRq/PFqB1fLnm4ekxnSRIRsQ6+Gmdncxh+RWVb2VguQCSltlZKDkcsyeU937ZQ9dmwUrhF73A==}
 
-  '@navaramap/engine-worker@0.3.1':
-    resolution: {integrity: sha512-QCPEyG+ipJS6IwvEWqqrReOHq3i/Svc8HgC29Kkv1GQgvDf6Iw7aY144jT3sTPDYfSxdPVeAXyXWhrd7QD5VGQ==}
+  '@navaramap/engine-worker@0.3.2-nightly.231.g6250f75':
+    resolution: {integrity: sha512-hGx3l2HA3R7EPf0i2dsCc6jPGpcF61lN1cSBSCDOGSGUsagqBvC7NFzey1Fd9LkPn2EKVyhT4FpqQXl0rc6DvQ==}
 
-  '@navaramap/engine@0.3.1':
-    resolution: {integrity: sha512-SvgE6JjSrI+hKfqVhAPvbtoVDk2hUCFR/Mf1te1xmBLauuotnkKVcX6a3D0LOl9RJkMRSyrFPjgFOOXSjdPx9g==}
+  '@navaramap/engine@0.3.2-nightly.231.g6250f75':
+    resolution: {integrity: sha512-jYpi4p/5IPhXZeOETBzyvlkq2TLnRU6UXeRSFxIt9Zy46Z4a5lgufd+dg2Wx1iZAqly2AnXuUjBCcFh4D9uNTg==}
 
-  '@navaramap/font@0.3.1':
-    resolution: {integrity: sha512-Ja6MwF2kP+sV9G0L4hgzq1QdSHw7FlEXvRKFJD6zCO50bk3TN4bmU/6gV9kfahpaR5koyQ/SaCzVIkCCnpb/Dg==}
-
-  '@navaramap/three-api@0.3.1':
-    resolution: {integrity: sha512-q2L0wTdO4cRcDcOKTGaZL/d0MaOotfSBSp6wzMGaIpEnAKAlzkLwyHHB2XHa5Qi1896FTEqO5RrFGt0GqApA8g==}
+  '@navaramap/font@0.3.2-nightly.231.g6250f75':
+    resolution: {integrity: sha512-7ssSzsDfZ44igtIYz31V2Zj/XZSErhCD4nnAzOnRDNT9k6tOWWcCbTq+/NcAxZy7FCAdwsbYU1U8cSZ04G3cfw==}
     peerDependencies:
       three: '>=0.183.0'
 
-  '@navaramap/three-csm@0.3.1':
-    resolution: {integrity: sha512-SVuUMHiKIqDIxBHTNm+Z7tUePBH52TGb33peDN7u9ECvnjLNXZ6AD4fOHzARqAJgdPMQzCCNmO88RSmDQE98hQ==}
+  '@navaramap/three-api@0.3.2-nightly.231.g6250f75':
+    resolution: {integrity: sha512-V4/7qgLy6VpNzJPnwoqcLE80wWZgdrol4YiMTBAyL4Fd6GnuRg7X6Md16EOAd7ajlfT1RwsNyKtw5iOePvvD6w==}
     peerDependencies:
       three: '>=0.183.0'
 
-  '@navaramap/three-default-descs@0.3.1':
-    resolution: {integrity: sha512-4AlEGzmrZ7kbQz1a/3iPeDwXKAS7OvivRvHd1H/yFRAeDIY2i3bWp9CPOkotYQsj2cYr0SqewqcT34Z67gsYEg==}
+  '@navaramap/three-csm@0.3.2-nightly.231.g6250f75':
+    resolution: {integrity: sha512-0kYFKk5Lp0MrnpGIYUFUZfusEytahqrRYVO0JUjXZBAbUfo7l87/a2EjOEvEcmqbC7CgfNw/HaCe1zv4ELRVtQ==}
     peerDependencies:
-      '@navaramap/three': 0.3.1
+      three: '>=0.183.0'
+
+  '@navaramap/three-default-descs@0.3.2-nightly.231.g6250f75':
+    resolution: {integrity: sha512-tpffZfx/J3aZzSgUhVtKHNcw139xta/gjk/s7hArwv/hOloTA1I8wXcmjSQi2/AF5WpsOlZZfw93cpJmZ9sC2A==}
+    peerDependencies:
+      '@navaramap/three': 0.3.2-nightly.231.g6250f75
       postprocessing: '>=6.38.0'
       three: '>=0.183.0'
 
-  '@navaramap/three-default-plugin@0.3.1':
-    resolution: {integrity: sha512-1nB626ctrUzy0ufgIQF3hYeINbqbc+wZT2p1Xiz8IYPpUyXjzmitLoHyh8ex04onRo2dd3EFUEGH8T8yXhdIgw==}
+  '@navaramap/three-default-plugin@0.3.2-nightly.231.g6250f75':
+    resolution: {integrity: sha512-oLAoxl90BI3twOHDifuMD1VFIp3JkzbYSrHMDoz9qtt0oCGOR0sILn9d5NAd0iU8xRQhZVbx2MWNH7eHlPgurA==}
     peerDependencies:
-      '@navaramap/three': 0.3.1
+      '@navaramap/three': 0.3.2-nightly.231.g6250f75
 
-  '@navaramap/three@0.3.1':
-    resolution: {integrity: sha512-J1DKd2KUijLENm2kDqPexzOo0CsoNiCnw+IPGfKcdh/pNhptXLMajTC4JTrgeb43oeXUTKUUGxuxTSIvWseKGg==}
+  '@navaramap/three@0.3.2-nightly.231.g6250f75':
+    resolution: {integrity: sha512-9a2RpC09Tp011yDMkP1SryVTAYV9VhuV+MvhfZq7f8UNi5Nu/Q90ztLkSi5rXl4C/XYpSRaR7ExxiAk57TsCzQ==}
     peerDependencies:
       postprocessing: '>=6.38.0'
       three: '>=0.183.0'
 
-  '@navaramap/worker@0.3.1':
-    resolution: {integrity: sha512-YcacQ4S/Fcm3OTKbTyLZrIrR9Y7inurwjpJDO0ZDWucrzmMy8TSYd2H6GapHscuIVlLsfE3wamIPyYHP3+1+KA==}
+  '@navaramap/worker@0.3.2-nightly.231.g6250f75':
+    resolution: {integrity: sha512-QF+VfqueXEee3TG6ZAo++0nEaWOlpXbSx6kPUqVTy7QSvb2u8lesGB6/YZWUijPn1LbbL1QugDoFl74gn4p18g==}
 
   '@ngageoint/geopackage@4.2.10':
     resolution: {integrity: sha512-+QV4/N0JDW0iXJAtdvYnvzYt5GXZWh/RqELjIg61FSXIxKE/fy+j+EIxlThF29KueP3mL9hEN3ijqDwAEIl6DQ==}
@@ -3457,6 +3459,10 @@ packages:
     resolution: {integrity: sha512-e1U46jVP+w7Iut8Jt8ri1YsPOvFpg46k+K8TpCb0P+zjCkjkPnV7WzfDJzMHy1LnA+wj5pLT1wjO901gLXeEhA==}
     engines: {node: '>=12'}
 
+  d3@7.9.2:
+    resolution: {integrity: sha512-ZKb/mONPVKzaO5UlcWcwN8bS4ezvQaYu+bsou+XgNABdGC800kwH651ADTbbTxMPHW13UlvbQafdmJQDk1w7Mg==}
+    engines: {node: '>=12'}
+
   d@1.0.2:
     resolution: {integrity: sha512-MOqHvMWF9/9MX6nza0KgvFH4HpMU0EF5uUDXqX/BtxtU8NfB0QzRtJ8Oe/6SuS4kbhyzVJwjd97EA4PKrzJ8bw==}
     engines: {node: '>=0.12'}
@@ -4666,8 +4672,8 @@ packages:
   mz@2.7.0:
     resolution: {integrity: sha512-z81GNO7nnYMEhrGh9LeymoE4+Yr0Wn5McHIZMK5cfQCl+NDX08sCZgUc9/6MHni9IWuFLm1Z3HTCXu2z9fN62Q==}
 
-  n8ao@2.0.1:
-    resolution: {integrity: sha512-MoP1QKUdj4/3cKEnhFl917t0eQwWGER1l43ckz5mNOPyYWGRDGQbVoTOQz/VBvy01in6QVNG+AL6Xxx5AjZBYA==}
+  n8ao@2.1.1:
+    resolution: {integrity: sha512-nVcief0/xyafRn8z7ARhTIPSK3it0SGprY305yCPw22zfO+5Bk3G7jYnpnHRXlvPtIdhXDf96fWnywtO4gbpyg==}
     peerDependencies:
       postprocessing: '>=6.30.0'
       three: '>=0.137'
@@ -4749,6 +4755,10 @@ packages:
 
   once@1.4.0:
     resolution: {integrity: sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==}
+
+  opentype.js@2.0.1:
+    resolution: {integrity: sha512-P4rQdJ4EY09DSqRk41cFK6Qo25bPVIZXOi23g4E9iJCTFXMsalX+QQfsaSepDAdGDmbO3LzYyF/ksiFDB9E+5Q==}
+    hasBin: true
 
   own-keys@1.0.2:
     resolution: {integrity: sha512-19YVAg7T+WTrxggPukVq7DjTv6+PJ867TmhCvBsYwmbFCsZd344rq2Ld1p0wo8f8Qrrhgp82c6FJRqdXWtSEhg==}
@@ -5433,9 +5443,6 @@ packages:
 
   three@0.135.0:
     resolution: {integrity: sha512-kuEpuuxRzLv0MDsXai9huCxOSQPZ4vje6y0gn80SRmQvgz6/+rI0NAvCRAw56zYaWKMGMfqKWsxF9Qa2Z9xymQ==}
-
-  three@0.186.1:
-    resolution: {integrity: sha512-blFeqb49wRCSGUGj7gtpfnSGHy2lwDk94RhUmS1c/hTby70kvChbWpkJ4Pm1390LqzzvTmzgXKHPEafJwCb8jA==}
 
   three@0.187.0:
     resolution: {integrity: sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==}
@@ -8284,44 +8291,45 @@ snapshots:
       '@tybys/wasm-util': 0.10.5
     optional: true
 
-  '@navaramap/core@0.3.1':
+  '@navaramap/core@0.3.2-nightly.231.g6250f75':
     dependencies:
-      d3: 7.9.0
+      d3: 7.9.2
 
-  '@navaramap/engine-api@0.3.1': {}
+  '@navaramap/engine-api@0.3.2-nightly.231.g6250f75': {}
 
-  '@navaramap/engine-font-worker@0.3.1': {}
+  '@navaramap/engine-font-worker@0.3.2-nightly.231.g6250f75': {}
 
-  '@navaramap/engine-worker@0.3.1': {}
+  '@navaramap/engine-worker@0.3.2-nightly.231.g6250f75': {}
 
-  '@navaramap/engine@0.3.1': {}
+  '@navaramap/engine@0.3.2-nightly.231.g6250f75': {}
 
-  '@navaramap/font@0.3.1':
+  '@navaramap/font@0.3.2-nightly.231.g6250f75(three@0.187.0)':
     dependencies:
-      '@navaramap/engine-api': 0.3.1
-      '@navaramap/engine-font-worker': 0.3.1
-      '@navaramap/worker': 0.3.1
-      three: 0.186.1
-
-  '@navaramap/three-api@0.3.1(three@0.187.0)':
-    dependencies:
-      '@navaramap/core': 0.3.1
-      '@navaramap/engine-api': 0.3.1
+      '@navaramap/engine-api': 0.3.2-nightly.231.g6250f75
+      '@navaramap/engine-font-worker': 0.3.2-nightly.231.g6250f75
+      '@navaramap/worker': 0.3.2-nightly.231.g6250f75
       three: 0.187.0
 
-  '@navaramap/three-csm@0.3.1(three@0.187.0)':
+  '@navaramap/three-api@0.3.2-nightly.231.g6250f75(three@0.187.0)':
+    dependencies:
+      '@navaramap/core': 0.3.2-nightly.231.g6250f75
+      '@navaramap/engine-api': 0.3.2-nightly.231.g6250f75
+      three: 0.187.0
+
+  '@navaramap/three-csm@0.3.2-nightly.231.g6250f75(three@0.187.0)':
     dependencies:
       three: 0.187.0
 
-  '@navaramap/three-default-descs@0.3.1(@navaramap/three@0.3.1(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0))(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0)':
+  '@navaramap/three-default-descs@0.3.2-nightly.231.g6250f75(@navaramap/three@0.3.2-nightly.231.g6250f75(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0))(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0)':
     dependencies:
-      '@navaramap/three': 0.3.1(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0)
+      '@navaramap/three': 0.3.2-nightly.231.g6250f75(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0)
       '@sparkjsdev/spark': 2.4.0(three@0.187.0)
       '@takram/three-atmosphere': 0.19.1(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0)
       '@takram/three-clouds': 0.7.6(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0)
       '@takram/three-geospatial': 0.9.1(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(react@18.3.1)(three@0.187.0)
       '@takram/three-geospatial-effects': 0.6.4(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0)
-      n8ao: 2.0.1(postprocessing@6.39.6(three@0.187.0))(three@0.187.0)
+      n8ao: 2.1.1(postprocessing@6.39.6(three@0.187.0))(three@0.187.0)
+      opentype.js: 2.0.1
       postprocessing: 6.39.6(three@0.187.0)
       three: 0.187.0
       tiny-invariant: 1.3.3
@@ -8331,10 +8339,10 @@ snapshots:
       - '@react-three/postprocessing'
       - react
 
-  '@navaramap/three-default-plugin@0.3.1(@navaramap/three@0.3.1(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0))(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0)':
+  '@navaramap/three-default-plugin@0.3.2-nightly.231.g6250f75(@navaramap/three@0.3.2-nightly.231.g6250f75(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0))(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0)':
     dependencies:
-      '@navaramap/three': 0.3.1(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0)
-      '@navaramap/three-default-descs': 0.3.1(@navaramap/three@0.3.1(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0))(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0)
+      '@navaramap/three': 0.3.2-nightly.231.g6250f75(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0)
+      '@navaramap/three-default-descs': 0.3.2-nightly.231.g6250f75(@navaramap/three@0.3.2-nightly.231.g6250f75(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0))(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0)
     transitivePeerDependencies:
       - '@react-three/drei'
       - '@react-three/fiber'
@@ -8343,17 +8351,17 @@ snapshots:
       - react
       - three
 
-  '@navaramap/three@0.3.1(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0)':
+  '@navaramap/three@0.3.2-nightly.231.g6250f75(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0)':
     dependencies:
-      '@navaramap/core': 0.3.1
-      '@navaramap/engine': 0.3.1
-      '@navaramap/engine-api': 0.3.1
-      '@navaramap/engine-font-worker': 0.3.1
-      '@navaramap/engine-worker': 0.3.1
-      '@navaramap/font': 0.3.1
-      '@navaramap/three-api': 0.3.1(three@0.187.0)
-      '@navaramap/three-csm': 0.3.1(three@0.187.0)
-      '@navaramap/worker': 0.3.1
+      '@navaramap/core': 0.3.2-nightly.231.g6250f75
+      '@navaramap/engine': 0.3.2-nightly.231.g6250f75
+      '@navaramap/engine-api': 0.3.2-nightly.231.g6250f75
+      '@navaramap/engine-font-worker': 0.3.2-nightly.231.g6250f75
+      '@navaramap/engine-worker': 0.3.2-nightly.231.g6250f75
+      '@navaramap/font': 0.3.2-nightly.231.g6250f75(three@0.187.0)
+      '@navaramap/three-api': 0.3.2-nightly.231.g6250f75(three@0.187.0)
+      '@navaramap/three-csm': 0.3.2-nightly.231.g6250f75(three@0.187.0)
+      '@navaramap/worker': 0.3.2-nightly.231.g6250f75
       '@takram/three-atmosphere': 0.19.1(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0)
       '@takram/three-clouds': 0.7.6(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(postprocessing@6.39.6(three@0.187.0))(react@18.3.1)(three@0.187.0)
       '@takram/three-geospatial': 0.9.1(@react-three/fiber@9.8.2(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0))(react@18.3.1)(three@0.187.0)
@@ -8370,10 +8378,10 @@ snapshots:
       - '@react-three/postprocessing'
       - react
 
-  '@navaramap/worker@0.3.1':
+  '@navaramap/worker@0.3.2-nightly.231.g6250f75':
     dependencies:
-      '@navaramap/core': 0.3.1
-      '@navaramap/engine-worker': 0.3.1
+      '@navaramap/core': 0.3.2-nightly.231.g6250f75
+      '@navaramap/engine-worker': 0.3.2-nightly.231.g6250f75
       workerpool: 10.0.3
 
   '@ngageoint/geopackage@4.2.10(@types/node@26.6.12)(geotiff@2.1.3)':
@@ -10732,6 +10740,39 @@ snapshots:
       d3-transition: 3.0.2(d3-selection@3.0.1)
       d3-zoom: 3.0.1
 
+  d3@7.9.2:
+    dependencies:
+      d3-array: 3.2.5
+      d3-axis: 3.0.1
+      d3-brush: 3.0.1
+      d3-chord: 3.0.2
+      d3-color: 3.1.1
+      d3-contour: 4.0.3
+      d3-delaunay: 6.0.6
+      d3-dispatch: 3.0.2
+      d3-drag: 3.0.1
+      d3-dsv: 3.0.2
+      d3-ease: 3.0.2
+      d3-fetch: 3.0.2
+      d3-force: 3.0.1
+      d3-format: 3.1.3
+      d3-geo: 3.1.2
+      d3-hierarchy: 3.1.3
+      d3-interpolate: 3.0.2
+      d3-path: 3.1.1
+      d3-polygon: 3.0.2
+      d3-quadtree: 3.0.2
+      d3-random: 3.0.2
+      d3-scale: 4.0.3
+      d3-scale-chromatic: 3.1.1
+      d3-selection: 3.0.1
+      d3-shape: 3.2.1
+      d3-time: 3.1.1
+      d3-time-format: 4.1.1
+      d3-timer: 3.0.2
+      d3-transition: 3.0.2(d3-selection@3.0.1)
+      d3-zoom: 3.0.1
+
   d@1.0.2:
     dependencies:
       es5-ext: 0.10.64
@@ -12159,7 +12200,7 @@ snapshots:
       object-assign: 4.1.1
       thenify-all: 1.6.0
 
-  n8ao@2.0.1(postprocessing@6.39.6(three@0.187.0))(three@0.187.0):
+  n8ao@2.1.1(postprocessing@6.39.6(three@0.187.0))(three@0.187.0):
     dependencies:
       postprocessing: 6.39.6(three@0.187.0)
       three: 0.187.0
@@ -12249,6 +12290,8 @@ snapshots:
   once@1.4.0:
     dependencies:
       wrappy: 1.0.2
+
+  opentype.js@2.0.1: {}
 
   own-keys@1.0.2:
     dependencies:
@@ -13070,8 +13113,6 @@ snapshots:
       three: 0.187.0
 
   three@0.135.0: {}
-
-  three@0.186.1: {}
 
   three@0.187.0: {}
 

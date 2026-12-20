@@ -38,8 +38,8 @@
     "@jupytergis/schema": "^0.19.0",
     "@jupyterlab/application": "^4.6",
     "@lumino/coreutils": "^2.0.0",
-    "@navaramap/three": "0.3.1",
-    "@navaramap/three-default-plugin": "0.3.1",
+    "@navaramap/three": "0.3.2-nightly.231.g6250f75",
+    "@navaramap/three-default-plugin": "0.3.2-nightly.231.g6250f75",
     "postprocessing": "^6.39.6",
     "proj4": "2.19.3",
     "three": "^0.187.0"
