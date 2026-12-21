@@ -61,6 +61,10 @@ import {
 const EARTH_CIRCUMFERENCE = 40075016.686;
 const TILE_SIZE = 512;
 const ELLIPSOID_ID = 'navara:ellipsoid';
+/** Sine of the sun elevation below which a moved view is relit. */
+const MIN_SUN_HEIGHT = Math.sin((10 * Math.PI) / 180);
+/** Zoomed out further, the sun stays put so it can be seen past the globe. */
+const MIN_RELIGHT_ZOOM = 5;
 
 interface ILayerStyle {
   visible: boolean;
@@ -89,9 +93,6 @@ const STYLABLE_LAYERS = new Set([
 
 /** GeoJSON with more features than this gets a tiled index (simplified when zoomed out). */
 const TILED_GEOJSON_FEATURES = 2000;
-
-/** Degrees of longitude the view moves before the sun follows it. */
-const SUN_FOLLOW_DEGREES = 30;
 
 const noop = () => {
   // Drawing is not supported by Navara yet.
@@ -235,7 +236,17 @@ export class NavaraAdapter implements IMapAdapter {
         ],
       });
       this._model.updateBboxSignal.emit(extent);
-      this._setNoonAt(view.lng);
+      const up = geodeticToVector3({
+        lng: view.lng,
+        lat: view.lat,
+        height: 0,
+      }).normalize();
+      if (
+        view.zoom >= MIN_RELIGHT_ZOOM &&
+        up.dot(this._view.atmosphere.getSunDirection()) < MIN_SUN_HEIGHT
+      ) {
+        this._setNoonAt(view.lng);
+      }
       this._callbacks?.onScaleChange?.(this._scaleForZoom(view.zoom, view.lat));
     });
 
@@ -954,18 +965,7 @@ export class NavaraAdapter implements IMapAdapter {
     };
   }
 
-  /**
-   * Keeps the sun high wherever the user looks. It only follows big moves,
-   * so the light does not shift after every pan.
-   */
   private _setNoonAt(lng: number): void {
-    if (
-      this._sunLng !== undefined &&
-      Math.abs(((lng - this._sunLng + 540) % 360) - 180) < SUN_FOLLOW_DEGREES
-    ) {
-      return;
-    }
-    this._sunLng = lng;
     const today = new Date();
     const noonUtc = Date.UTC(
       today.getUTCFullYear(),
@@ -1333,7 +1333,6 @@ export class NavaraAdapter implements IMapAdapter {
   private _mapKey?: string;
   private _lastPointerCoord: number[] | null = null;
   private _inPresentationMode = false;
-  private _sunLng?: number;
   private _terrainSource?: Source;
   /** Latest camera move; an older one still waiting on the terrain is dropped. */
   private _flight = 0;
