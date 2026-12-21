@@ -27,8 +27,10 @@ import type {
   IVectorTileSource,
   JgisCoordinates,
 } from '@jupytergis/schema';
+import type { ISettingRegistry } from '@jupyterlab/settingregistry';
 import { JSONExt, type ReadonlyJSONValue } from '@lumino/coreutils';
 import ThreeView, {
+  type AttributionItem,
   type CameraOrientation,
   type Layer,
   type LayerDescription,
@@ -65,6 +67,40 @@ const ELLIPSOID_ID = 'navara:ellipsoid';
 const MIN_SUN_HEIGHT = Math.sin((10 * Math.PI) / 180);
 /** Zoomed out further, the sun stays put so it can be seen past the globe. */
 const MIN_RELIGHT_ZOOM = 5;
+const GLOBE_TERRAIN_ID = 'navara:globe-terrain';
+const GLOBE_IMAGERY_ID = 'navara:globe-imagery';
+
+const GLOBE: Record<
+  string,
+  { source: SourceDescription; credit: AttributionItem }
+> = {
+  [GLOBE_TERRAIN_ID]: {
+    source: {
+      type: 'quantized-mesh',
+      url: 'https://terrain.reearth.land/cesium-mesh/ellipsoid/{z}/{x}/{y}.terrain',
+      maxZoom: 18,
+      requestVertexNormals: true,
+      requestWaterMask: true,
+    },
+    credit: {
+      attribution: '© Re:Earth Terrain',
+      attributionUrl: 'https://terrain.reearth.land/',
+    },
+  },
+  [GLOBE_IMAGERY_ID]: {
+    source: {
+      type: 'raster-tile',
+      // Without blankTile=false, Esri answers missing tiles with a
+      // "Map data not yet available" image instead of an error.
+      url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?blankTile=false',
+    },
+    credit: {
+      attribution:
+        'Tiles © Esri. Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
+      attributionUrl: 'https://www.esri.com/',
+    },
+  },
+};
 
 interface ILayerStyle {
   visible: boolean;
@@ -128,8 +164,10 @@ const NOOP_DRAW_TOOL: IDrawToolAdapter = {
  * layer that differs, and leaves the layers below it alone.
  */
 export class NavaraAdapter implements IMapAdapter {
-  constructor(model: IJupyterGISModel) {
+  constructor(model: IJupyterGISModel, settings?: ISettingRegistry.ISettings) {
     this._model = model;
+    this._settings = settings;
+    settings?.changed.connect(this._onSettingsChanged, this);
   }
 
   async initialize(
@@ -193,9 +231,14 @@ export class NavaraAdapter implements IMapAdapter {
 
   destroy(): void {
     this.unregisterMap();
+    this._settings?.changed.disconnect(this._onSettingsChanged, this);
     this._resizeObserver?.disconnect();
     this._view?.dispose();
     this._container?.remove();
+  }
+
+  private _onSettingsChanged(): void {
+    void this._scheduleSync();
   }
 
   private _setupViewEvents(): void {
@@ -489,6 +532,11 @@ export class NavaraAdapter implements IMapAdapter {
     }
 
     this._releaseUnusedSources(desired);
+
+    for (const [id, { credit }] of Object.entries(GLOBE)) {
+      const used = desired.some((entry) => entry.id === id);
+      this._view.attribution?.[used ? 'add' : 'remove']([credit]);
+    }
   }
 
   private _desiredEntries(): IDesiredEntry[] {
@@ -526,14 +574,18 @@ export class NavaraAdapter implements IMapAdapter {
       };
     };
 
+    const globe = this._settings?.composite.defaultGlobe !== false;
+    const builtIn = (id: string): IDesiredEntry => ({
+      id,
+      snapshot: null,
+      style: { visible: true, opacity: 1 },
+    });
+
     return [
       terrain.length
         ? entry(terrain[0])
-        : {
-            id: ELLIPSOID_ID,
-            snapshot: null,
-            style: { visible: true, opacity: 1 },
-          },
+        : builtIn(globe ? GLOBE_TERRAIN_ID : ELLIPSOID_ID),
+      ...(globe ? [builtIn(GLOBE_IMAGERY_ID)] : []),
       ...others.map(entry),
     ];
   }
@@ -546,6 +598,28 @@ export class NavaraAdapter implements IMapAdapter {
       this._terrainSource = undefined;
       return {
         handles: [this._view.addLayer({ type: 'terrain', ellipsoid: {} })],
+      };
+    }
+    if (id === GLOBE_TERRAIN_ID) {
+      this._terrainSource = this._globeSource(id);
+      return {
+        handles: [
+          this._view.addLayer({
+            type: 'terrain',
+            source: this._terrainSource,
+            terrain: { castShadow: true, receiveShadow: true },
+          } as unknown as LayerDescription),
+        ],
+      };
+    }
+    if (id === GLOBE_IMAGERY_ID) {
+      return {
+        handles: [
+          this._view.addLayer({
+            type: 'raster',
+            source: this._globeSource(id),
+          } as unknown as LayerDescription),
+        ],
       };
     }
 
@@ -699,6 +773,16 @@ export class NavaraAdapter implements IMapAdapter {
       await this._sourceDescription(sourceId, model),
     );
     this._sources.set(sourceId, { source, snapshot });
+    return source;
+  }
+
+  /** Created on first use and kept, so toggling the setting reuses it. */
+  private _globeSource(id: string): Source {
+    let source = this._globeSources.get(id);
+    if (!source) {
+      source = this._view.addSource(GLOBE[id].source);
+      this._globeSources.set(id, source);
+    }
     return source;
   }
 
@@ -1323,6 +1407,8 @@ export class NavaraAdapter implements IMapAdapter {
   }
 
   private _model: IJupyterGISModel;
+  private _settings?: ISettingRegistry.ISettings;
+  private _globeSources = new Map<string, Source>();
   private _view: ThreeView<DefaultDescriptions>;
   private _target: HTMLElement;
   private _container?: HTMLDivElement;
